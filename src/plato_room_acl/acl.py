@@ -122,7 +122,7 @@ class RoomACL:
                         reason = f"wildcard={wc.agent_id}"
                         break
         # Default: check if any entry exists
-        if not entry and not any(self._match_wildcard(w.agent_id, agent_id) for wc in self._wildcards.get(room, [])):
+        if not entry and not any(self._match_wildcard(wc.agent_id, agent_id) for wc in self._wildcards.get(room, [])):
             allowed = False
             reason = "no entry"
         self._audit("check", agent_id, room, permission.value, allowed, reason)
